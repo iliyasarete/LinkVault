@@ -1,5 +1,10 @@
 # ⬇️ LinkVault — Universal Link Downloader
 
+<div align="center">
+<img src="assets/demo.svg" alt="LinkVault — animated demo" width="100%"/>
+</div>
+
+
 > Paste any link. Download anything. One beautiful page.
 
 **Live demo:** enable GitHub Pages (Settings → Pages → Deploy from branch → `/root`) — direct-file downloads work instantly in the browser. For YouTube/social video, run the local server below.
