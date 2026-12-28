@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkVault — Universal Link Downloader</title><meta name="description" content="Paste any link. Download files, videos and audio in one beautiful place.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬇️</text></svg>"></head>
+<body>
+<div class="bg"></div>
+<header><div class="logo">⬇️ Link<span>Vault</span></div><nav><a href="#how">How it works</a><a href="#history">History</a><span class="badge" id="modeBadge">🌐 Browser mode</span></nav></header>
+<main>
+<section class="hero">
+<h1>Paste a link.<br><em>Download anything.</em></h1>
+<p>Direct files download instantly in your browser. For YouTube & social video, run the free local server (no install) — see README.</p>
+<form id="form" class="drop" >
+<div class="drop-inner">
+<input id="url" type="url" placeholder="Paste any link here…  (try a .mp4, .jpg, .pdf, YouTube link)" autocomplete="off" spellcheck="false">
+<button class="primary" type="submit">Analyze ⚡</button>
+</div><small>Tip: paste anywhere with <kbd>Ctrl</kbd>+<kbd>V</kbd> · drag & drop a link · press <kbd>Enter</kbd></small>
+<div class="chips"><span>Try:</span>
+<button type="button" class="chip" data-url="https://www.w3schools.com/html/mov_bbb.mp4">🎬 Sample MP4</button>
+<button type="button" class="chip" data-url="https://picsum.photos/1200/800">🖼️ Random Image</button>
+<button type="button" class="chip" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">▶️ YouTube</button>
+<button type="button" class="chip" data-url="https://sample-files.com/downloads/audio/mp3/sample.mp3">🎵 Sample MP3</button>
+</div></form>
+</section>
+
+<section id="result" class="hidden">
+<div class="card">
+<div class="card-head"><img id="favicon" alt=""><div><h2 id="title">—</h2><p id="host" class="muted"></p></div><span id="typeBadge" class="tag"></span></div>
+<p id="urlText" class="urltext"></p>
+<div class="formats" id="formats">
+<label><input type="radio" name="fmt" value="best" checked> Best quality</label>
+<label><input type="radio" name="fmt" value="mp4"> MP4 video</label>
+<label><input type="radio" name="fmt" value="mp3"> MP3 audio</label>
+<label><input type="radio" name="fmt" value="webm"> WEBM</label>
+</div>
+<div class="row"><button id="downloadBtn" class="primary big">⬇️ Download now</button><button id="copyBtn" class="ghost">Copy link</button><button id="openBtn" class="ghost">Open ↗</button></div>
+<div id="progressWrap" class="hidden"><div class="bar"><i id="barFill"></i></div><p id="progressText" class="muted">Starting…</p></div>
+<p id="note" class="note"></p>
+</div></section>
+
+<section id="how" class="features">
+<div class="feat"><b>⚡ Instant direct downloads</b><p>.mp4 .mp3 .jpg .png .pdf .zip & more — with live progress bar.</p></div>
+<div class="feat"><b>▶️ YouTube / social video</b><p>Run <code>node server.js</code> once — the same UI then downloads via yt-dlp in any format.</p></div>
+<div class="feat"><b>🕘 Smart history</b><p>Everything you grabbed, saved locally. Re-download or clear anytime.</p></div>
+<div class="feat"><b>🔒 100% private</b><p>No tracking, no uploads, no ads. Your links never leave your device in browser mode.</p></div>
+</section>
+
+<section id="history"><div class="row between"><h2>🕘 History <span id="count" class="muted"></span></h2><button id="clearBtn" class="ghost small">Clear all</button></div>
+<div id="historyList" class="history"></div><p id="emptyHist" class="muted center">No downloads yet — paste your first link above ✨</p></section>
+</main>
+<footer>Made with ❤️ by <a href="https://github.com/iliyasarete" target="_blank">@iliyasarete</a> · LinkVault · MIT License · Only download content you have rights to.</footer>
+<div id="toast"></div>
+<script src="script.js"></script></body></html>
